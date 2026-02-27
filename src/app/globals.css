@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-indigo-deep: #1E3A5F;
+  --color-teal-bright: #0EA5E9;
+  --color-tier-gold: #F59E0B;
+  --color-tier-emerald: #10B981;
+  --color-tier-blue: #3B82F6;
+  --color-tier-purple: #8B5CF6;
+  --color-tier-gray: #6B7280;
+  --color-confidence-high: #059669;
+  --color-confidence-moderate: #D97706;
+  --color-confidence-low: #DC2626;
+  --color-confidence-insufficient: #9CA3AF;
+}
+
+:root {
+  --background: #FAFBFC;
+  --foreground: #1E3A5F;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0F172A;
+    --foreground: #F1F5F9;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-bar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-pulse-bar {
+  animation: pulse-bar 1.5s ease-in-out infinite;
+}
